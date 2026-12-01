@@ -55,6 +55,7 @@ class readtracking_controller {
         queryparams: [new query_parameter(name: 'sesskey', type: param::ALPHANUM, required: true)],
         responses: [new value_response('unread', param::INT)],
     )]
+    #[\core\router\scope\unscoped_resource]
     public function mark_moodleoverflow_read(
         ServerRequestInterface $request,
         ResponseInterface $response,
@@ -86,6 +87,7 @@ class readtracking_controller {
         queryparams: [new query_parameter(name: 'sesskey', type: param::ALPHANUM, required: true)],
         responses: [new value_response('unread', param::INT)],
     )]
+    #[\core\router\scope\unscoped_resource]
     public function mark_discussion_read(
         ServerRequestInterface $request,
         ResponseInterface $response,
@@ -117,6 +119,7 @@ class readtracking_controller {
         queryparams: [new query_parameter(name: 'sesskey', type: param::ALPHANUM, required: true)],
         responses: [new value_response('tracked', param::BOOL)],
     )]
+    #[\core\router\scope\unscoped_resource]
     public function change_tracking(
         ServerRequestInterface $request,
         ResponseInterface $response,
