@@ -55,6 +55,7 @@ class subscription_controller {
         queryparams: [new query_parameter(name: 'sesskey', type: param::ALPHANUM, required: true)],
         responses: [new value_response('subscribed', param::BOOL)],
     )]
+    #[\core\router\scope\unscoped_resource]
     public function change_moodleoverflow_subscription(
         ServerRequestInterface $request,
         ResponseInterface $response,
@@ -89,6 +90,7 @@ class subscription_controller {
         queryparams: [new query_parameter(name: 'sesskey', type: param::ALPHANUM, required: true)],
         responses: [new value_response('subscribed', param::BOOL)],
     )]
+    #[\core\router\scope\unscoped_resource]
     public function change_discussion_subscription(
         ServerRequestInterface $request,
         ResponseInterface $response,

@@ -66,6 +66,7 @@ class discussion_controller {
         ),
         responses: [new value_response('url', param::URL)],
     )]
+    #[\core\router\scope\unscoped_resource]
     public function move(ServerRequestInterface $request, ResponseInterface $response, int $discussionid): payload_response {
         global $USER;
         self::require_login_and_sesskey($request);

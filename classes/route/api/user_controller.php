@@ -54,6 +54,7 @@ class user_controller {
         pathtypes: [new path_parameter(name: 'userid', type: param::INT)],
         responses: [new dto_response(userpost_dto::class, list: true)],
     )]
+    #[\core\router\scope\unscoped_resource]
     public function get_user_posts(ServerRequestInterface $request, ResponseInterface $response, int $userid): payload_response {
         global $PAGE, $USER, $CFG;
         require_login();

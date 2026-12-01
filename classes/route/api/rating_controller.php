@@ -77,6 +77,7 @@ class rating_controller {
         ),
         responses: [new dto_response(rating_dto::class)],
     )]
+    #[\core\router\scope\unscoped_resource]
     public function vote(ServerRequestInterface $request, ResponseInterface $response, int $postid): payload_response {
         global $USER;
         self::require_login_and_sesskey($request);
@@ -105,6 +106,7 @@ class rating_controller {
         queryparams: [new query_parameter(name: 'sesskey', type: param::ALPHANUM, required: true)],
         responses: [new dto_response(rating_dto::class)],
     )]
+    #[\core\router\scope\unscoped_resource]
     public function remove_vote(ServerRequestInterface $request, ResponseInterface $response, int $postid): payload_response {
         global $USER;
         self::require_login_and_sesskey($request);
@@ -135,6 +137,7 @@ class rating_controller {
         queryparams: [new query_parameter(name: 'sesskey', type: param::ALPHANUM, required: true)],
         responses: [new dto_response(rating_dto::class)],
     )]
+    #[\core\router\scope\unscoped_resource]
     public function change_mark(
         ServerRequestInterface $request,
         ResponseInterface $response,

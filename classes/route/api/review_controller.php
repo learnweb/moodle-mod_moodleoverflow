@@ -59,6 +59,7 @@ class review_controller {
         queryparams: [new query_parameter(name: 'sesskey', type: param::ALPHANUM, required: true)],
         responses: [new value_response('nexturl', param::URL, nullable: true)],
     )]
+    #[\core\router\scope\unscoped_resource]
     public function approve(ServerRequestInterface $request, ResponseInterface $response, int $postid): payload_response {
         global $USER;
         self::require_login_and_sesskey($request);
@@ -92,6 +93,7 @@ class review_controller {
         ),
         responses: [new value_response('nexturl', param::URL, nullable: true)],
     )]
+    #[\core\router\scope\unscoped_resource]
     public function reject(ServerRequestInterface $request, ResponseInterface $response, int $postid): payload_response {
         global $USER;
         self::require_login_and_sesskey($request);
