@@ -26,14 +26,6 @@ global $CFG;
 require_once($CFG->dirroot . '/mod/moodleoverflow/lib.php');
 
 /**
- * Unit tests for mod_moodleoverflow.
- *
- * @package   mod_moodleoverflow
- * @copyright 2025 Tamaro Walter
- * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */
-
-/**
  * PHPUnit tests if activity completions appear in the events table.
  *
  * @package   mod_moodleoverflow

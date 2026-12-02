@@ -14,13 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-/**
- * PHP Unit Tests for the moodleoverflow model class.
- *
- * @package   mod_moodleoverflow
- * @copyright 2026 Tamaro Walter
- * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */
 namespace mod_moodleoverflow;
 
 use mod_moodleoverflow\local\enum\anonymity;
@@ -31,6 +24,7 @@ use mod_moodleoverflow\local\models\moodleoverflow;
 use mod_moodleoverflow\local\models\post_content;
 use PHPUnit\Framework\Attributes\CoversClass;
 use stdClass;
+
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;

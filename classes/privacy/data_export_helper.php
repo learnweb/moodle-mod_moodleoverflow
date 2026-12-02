@@ -15,6 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 namespace mod_moodleoverflow\privacy;
+
 use core_privacy\local\request\transform;
 use core_privacy\local\request\writer;
 use mod_moodleoverflow\local\models\post;

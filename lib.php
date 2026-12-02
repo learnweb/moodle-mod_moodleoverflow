@@ -501,7 +501,8 @@ function moodleoverflow_update_grades($moodleoverflow, $userid, $nullifnone = nu
 function moodleoverflow_grade_item_update($moodleoverflow, $grades = null) {
     global $CFG, $DB;
 
-    if (!function_exists('grade_update')) { // Workaround for buggy PHP versions.
+    if (!function_exists('grade_update')) {
+        // Workaround for buggy PHP versions.
         require_once($CFG->libdir . '/gradelib.php');
     }
 
