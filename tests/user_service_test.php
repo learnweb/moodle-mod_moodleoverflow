@@ -25,7 +25,7 @@ use mod_moodleoverflow\tests\moodleoverflow_test_trait;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
- * PHPUnit tests for the overview of the posts of a user.
+ * PHPUnit tests for the overview of the posts of a user and for the posts a user can see.
  *
  * @package   mod_moodleoverflow
  * @copyright 2026 Tamaro Walter
@@ -128,6 +128,60 @@ final class user_service_test extends \advanced_testcase {
         $this->assertEquals($here, $this->get_postids($this->otherstudent));
         $this->assertEquals($here, $this->get_postids($this->teacher));
         $this->assertEquals(array_merge([$elsewhere->get_id()], $here), $this->get_postids($this->student));
+    }
+
+    /**
+     * Test, if a viewer gets the posts of all discussions, only those written after the given time, and none without
+     * courses.
+     */
+    public function test_visible_posts(): void {
+        $otherquestion = $this->answer->get_parentid();
+        $all = [$this->question->get_id(), $otherquestion, $this->answer->get_id()];
+        $this->assertEqualsCanonicalizing($all, $this->get_visible_postids($this->otherstudent));
+        $this->assertEqualsCanonicalizing(
+            [$otherquestion, $this->answer->get_id()],
+            $this->get_visible_postids($this->otherstudent, null, 1500)
+        );
+        $this->assertEquals([], $this->get_visible_postids($this->otherstudent, []));
+    }
+
+    /**
+     * Test, if the posts of all courses of the viewer are returned, or only those of the given courses.
+     */
+    public function test_visible_posts_courses(): void {
+        $othercourse = $this->getDataGenerator()->create_course();
+        $this->getDataGenerator()->enrol_user($this->student->id, $othercourse->id, 'student');
+        $record = $this->getDataGenerator()->create_module('moodleoverflow', ['course' => $othercourse->id]);
+        $elsewhere = $this->generator->create_question(moodleoverflow::from_id($record->id), $this->student);
+
+        $here = [$this->question->get_id(), $this->answer->get_parentid(), $this->answer->get_id()];
+        $this->assertEqualsCanonicalizing(
+            array_merge($here, [$elsewhere->get_id()]),
+            $this->get_visible_postids($this->student)
+        );
+        $this->assertEqualsCanonicalizing($here, $this->get_visible_postids($this->student, [$this->course->id]));
+    }
+
+    /**
+     * Test, if a post that waits for its review is only returned to its author.
+     */
+    public function test_visible_posts_review(): void {
+        $reviewed = $this->create_moodleoverflow(['needsreview' => review_level::EVERYTHING->value]);
+        $pending = $this->generator->create_question($reviewed, $this->student)->get_id();
+        $this->assertNotContains($pending, $this->get_visible_postids($this->otherstudent));
+        $this->assertContains($pending, $this->get_visible_postids($this->student));
+    }
+
+    /**
+     * Returns the ids of the posts that a viewer can see.
+     *
+     * @param \stdClass $viewer
+     * @param array|null $courseids
+     * @param int $since
+     * @return int[]
+     */
+    private function get_visible_postids(\stdClass $viewer, ?array $courseids = null, int $since = 0): array {
+        return array_keys(user_service::get_all_visible_posts($viewer->id, $courseids, $since));
     }
 
     /**
