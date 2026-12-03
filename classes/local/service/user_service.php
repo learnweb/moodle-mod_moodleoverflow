@@ -20,6 +20,7 @@ use core\exception\moodle_exception;
 use mod_moodleoverflow\local\dto\userpost_dto;
 use mod_moodleoverflow\local\models\discussion;
 use mod_moodleoverflow\local\models\moodleoverflow;
+use mod_moodleoverflow\local\models\post;
 use mod_moodleoverflow\local\permissions;
 use moodle_url;
 
@@ -89,5 +90,42 @@ class user_service {
             $userposts[] = $dto->to_array();
         }
         return $userposts;
+    }
+
+    /**
+     * Returns the moodleoverflow posts that a user can see.
+     *
+     * @param int $viewerid The user who wants to see the posts
+     * @param ?array $courseids The courses to search in, null for all courses of the user
+     * @param int $since Only posts created after this time
+     * @return post[] Keyed by post id
+     * @throws moodle_exception|\dml_exception
+     */
+    public static function get_all_visible_posts(int $viewerid, ?array $courseids = null, int $since = 0): array {
+        global $DB;
+        $courseids ??= array_keys(enrol_get_all_users_courses($viewerid, true));
+        if (!$courseids) {
+            return [];
+        }
+
+        [$insqlcourses, $params] = $DB->get_in_or_equal($courseids, SQL_PARAMS_NAMED);
+        $sql = "SELECT posts.id AS postid, posts.discussion AS discussionid
+                FROM {moodleoverflow_posts} posts
+                JOIN {moodleoverflow_discussions} discussions ON discussions.id = posts.discussion
+                WHERE discussions.course $insqlcourses
+                AND posts.created > :since";
+        $records = $DB->get_records_sql($sql, $params + ['since' => $since]);
+
+        // Load every discussion once; its posts share the discussion object.
+        $discussions = [];
+        $posts = [];
+        foreach ($records as $record) {
+            $discussion = $discussions[$record->discussionid] ??= discussion::from_id($record->discussionid);
+            $post = $discussion->get_posts()[$record->postid];
+            if (permissions::can_view_post($post, $viewerid)) {
+                $posts[$post->get_id()] = $post;
+            }
+        }
+        return $posts;
     }
 }
