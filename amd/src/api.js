@@ -24,8 +24,9 @@
 import Pending from 'core/pending';
 
 /**
- * Sends a request to a route of the plugin. The sesskey goes into the query, the body is sent as JSON. The request
- * is pending JS while it runs, like a core/ajax call, so Behat waits for it.
+ * Sends a request to a route of the plugin. The sesskey goes into the query, which the routes check, and into the
+ * header X-Moodle-Sesskey, which Moodle requires for POST, PUT, PATCH and DELETE since MDL-90728. The body is sent
+ * as JSON. The request is pending JS while it runs, like a core/ajax call, so Behat waits for it.
  *
  * @param {string} method GET, POST, PUT or DELETE
  * @param {string} path The path below /mod_moodleoverflow/, e.g. "post/12/vote"
@@ -35,7 +36,7 @@ import Pending from 'core/pending';
  */
 export const request = async(method, path, body = null) => {
     const url = `${M.cfg.apibase}/rest/v2/mod_moodleoverflow/${path}?sesskey=${M.cfg.sesskey}`;
-    const options = {method, headers: {Accept: 'application/json'}};
+    const options = {method, headers: {'Accept': 'application/json', 'X-Moodle-Sesskey': M.cfg.sesskey}};
     if (body !== null) {
         options.headers['Content-Type'] = 'application/json';
         options.body = JSON.stringify(body);
