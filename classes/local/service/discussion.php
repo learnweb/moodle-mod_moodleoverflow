@@ -72,7 +72,7 @@ class discussion {
             $ratings = rating::get_post_ratings($discussion);
             $posts = self::get_posts_in_order($discussion, $userid, $ratings);
 
-            $subject = format_string($discussion->name, true, ['context' => $modflow->get_context(), 'escape' => false]);
+            $subject = $discussion->get_name_formatted(false);
             foreach ($posts as $post) {
                 $author = new author($post, $userid);
                 $rating = $ratings[$post->get_id()];

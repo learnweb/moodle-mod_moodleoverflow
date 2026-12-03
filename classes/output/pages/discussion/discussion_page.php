@@ -66,10 +66,9 @@ class discussion_page implements named_templatable, renderable {
         $neighbours = array_values(service\discussion::get_discussions($this->discussion->get_moodleoverflow(), $USER->id));
         $current = array_search($this->discussion->get_id(), array_map(fn($d) => $d->get_id(), $neighbours), true);
         $modflow = $this->discussion->get_moodleoverflow();
-        $context = $modflow->get_context();
         $neighbour = fn(int $index) => $current !== false && isset($neighbours[$index]) ? [
             'url' => $neighbours[$index]->get_link()->out(false),
-            'name' => format_string($neighbours[$index]->name, true, ['context' => $context]),
+            'name' => $neighbours[$index]->get_name_formatted(),
         ] : null;
 
         // The template lists the answers flat; a comment is indented by its post card.
@@ -79,7 +78,7 @@ class discussion_page implements named_templatable, renderable {
             array_push($answers, ...array_map($render, $branch['comments']));
         }
 
-        $subject = format_string($this->discussion->name, true, ['context' => $context]);
+        $subject = $this->discussion->get_name_formatted();
         $previous = $neighbour($current + 1);
         $next = $neighbour($current - 1);
 

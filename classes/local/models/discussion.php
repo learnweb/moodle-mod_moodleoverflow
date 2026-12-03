@@ -489,6 +489,17 @@ class discussion {
     }
 
     /**
+     * Returns the name of the discussion, formatted for display.
+     * @param bool $escape False if the name is escaped later, e.g. by {{ }} in a Mustache template
+     * @return string
+     * @throws moodle_exception
+     */
+    public function get_name_formatted(bool $escape = true): string {
+        $context = $this->get_moodleoverflow()->get_context();
+        return format_string($this->name, true, ['context' => $context, 'escape' => $escape]);
+    }
+
+    /**
      * Getter for the firstpostid
      * @return int $this->firstpost   The ID of the first post.
      * @throws moodle_exception

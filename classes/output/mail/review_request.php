@@ -73,7 +73,7 @@ class review_request implements message {
         return [
             'intro' => get_string('mailreviewrequestintro', 'moodleoverflow', [
                 'moodleoverflow' => $modflowname,
-                'discussion' => format_string($this->post->get_discussion()->name, true, $options),
+                'discussion' => $this->post->get_discussion()->get_name_formatted(false),
             ]),
             'heading' => get_string(
                 'mailreviewrequestheading',
