@@ -72,7 +72,7 @@ class notification implements message {
         // The text template prints the names as they are, so they are not escaped; the HTML template escapes them.
         $options = ['context' => $this->post->get_context(), 'escape' => false];
         $modflowname = format_string($modflow->name, true, $options);
-        $discussionname = format_string($discussion->name, true, $options);
+        $discussionname = $discussion->get_name_formatted(false);
         $heading = format_string($modflow->get_course()->fullname, true, $options);
 
         // A reply to a comment goes to its answer, like on the discussion page.

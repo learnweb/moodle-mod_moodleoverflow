@@ -124,7 +124,7 @@ class digest implements message {
      */
     private function export_discussion(array $posts, renderer_base $output): array {
         $count = count($posts);
-        $discussionname = format_string($posts[0]->get_discussion()->name, true, self::format_options($posts[0]));
+        $discussionname = $posts[0]->get_discussion()->get_name_formatted(false);
         $url = $posts[0]->get_link()->out(false);
         $summary = get_string($count === 1 ? 'maildigestnewpost' : 'maildigestnewposts', 'moodleoverflow', [
             'count' => $count,

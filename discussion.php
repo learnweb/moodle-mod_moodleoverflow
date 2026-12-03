@@ -70,7 +70,7 @@ if (empty($forumnode)) {
     $forumnode->make_active();
 }
 
-$node = $forumnode->add(format_string($discussion->name), $discussion->get_link());
+$node = $forumnode->add($discussion->get_name_formatted(), $discussion->get_link());
 $node->display = false;
 
 $PAGE->requires->js_call_amd('mod_moodleoverflow/reviewing', 'init');
@@ -86,13 +86,13 @@ if (
     && permissions::can_change_discussion_subscription($discussion, $USER->id)
     && subscription::is_subscribed_to_discussion($discussion, $USER->id)
 ) {
-    $names = (object) ['discussion' => format_string($discussion->name), 'moodleoverflow' => format_string($modflow->name)];
+    $names = (object) ['discussion' => $discussion->get_name_formatted(), 'moodleoverflow' => format_string($modflow->name)];
     $params = ['discussion', $discussion->get_id(), get_string('confirmunsubscribediscussion', 'moodleoverflow', $names)];
     $PAGE->requires->js_call_amd('mod_moodleoverflow/subscription', 'confirmUnsubscribe', $params);
 }
 
 // Initiate the page.
-$PAGE->set_title($course->shortname . ': ' . format_string($discussion->name));
+$PAGE->set_title($course->shortname . ': ' . $discussion->get_name_formatted());
 $PAGE->set_heading($course->fullname);
 if ($modflow->is_single_discussion()) {
     // The page shows the description itself, in the top of the forum page (forum_header), not in the page header.

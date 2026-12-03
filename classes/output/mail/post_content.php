@@ -85,7 +85,7 @@ class post_content implements templatable {
                 default => 'mailpostanswer',
             };
             // The text template prints the names as they are, so they are not escaped; the HTML template escapes them.
-            $discussion = format_string($this->post->get_discussion()->name, true, ['context' => $context, 'escape' => false]);
+            $discussion = $this->post->get_discussion()->get_name_formatted(false);
             $headline = get_string($kind, 'moodleoverflow', ['name' => $author['name'], 'discussion' => $discussion]);
         }
 

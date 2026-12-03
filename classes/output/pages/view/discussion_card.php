@@ -157,7 +157,7 @@ class discussion_card implements named_templatable, renderable {
             'votes' => $ratings->upvotes - $ratings->downvotes,
             'markedhelpful' => $marklink('ishelpful'),
             'markedsolution' => $marklink('issolved'),
-            'subjecttext' => format_string($this->discussion->name),
+            'subjecttext' => $this->discussion->get_name_formatted(),
             'subjectlink' => (new moodle_url($this->discussion->get_link(), array_filter(['q' => $this->query], 'strlen')))->out(),
             'question' => $question,
             'lastpost' => $lastpost,

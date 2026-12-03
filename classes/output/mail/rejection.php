@@ -75,7 +75,7 @@ class rejection implements message {
         $options = ['context' => $this->post->get_context(), 'escape' => false];
         $modflow = $this->post->get_moodleoverflow();
         $modflowname = format_string($modflow->name, true, $options);
-        $discussionname = format_string($this->post->get_discussion()->name, true, $options);
+        $discussionname = $this->post->get_discussion()->get_name_formatted(false);
         $post = (new post_content($this->post, $this->recipient))->export_for_template($output);
         $post['url'] = null;
         // The recipient is the author, the HTML mail shows only the date.
