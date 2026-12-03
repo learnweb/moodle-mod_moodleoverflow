@@ -25,6 +25,8 @@ use core\router\schema\parameters\query_parameter;
 use core\router\schema\request_body;
 use core\router\schema\response\content\payload_response_type;
 use core\router\schema\response\payload_response;
+use core\router\scope\scopeset;
+use core_course\route\scope\course\content;
 use mod_moodleoverflow\local\models\moodleoverflow;
 use mod_moodleoverflow\local\service\review;
 use mod_moodleoverflow\route\controller_trait;
@@ -59,7 +61,7 @@ class review_controller {
         queryparams: [new query_parameter(name: 'sesskey', type: param::ALPHANUM, required: true)],
         responses: [new value_response('nexturl', param::URL, nullable: true)],
     )]
-    #[\core\router\scope\unscoped_resource]
+    #[scopeset(new content\write())]
     public function approve(ServerRequestInterface $request, ResponseInterface $response, int $postid): payload_response {
         global $USER;
         self::require_login_and_sesskey($request);
@@ -93,7 +95,7 @@ class review_controller {
         ),
         responses: [new value_response('nexturl', param::URL, nullable: true)],
     )]
-    #[\core\router\scope\unscoped_resource]
+    #[scopeset(new content\delete())]
     public function reject(ServerRequestInterface $request, ResponseInterface $response, int $postid): payload_response {
         global $USER;
         self::require_login_and_sesskey($request);

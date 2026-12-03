@@ -23,6 +23,8 @@ use core\param;
 use core\router\route;
 use core\router\schema\response\payload_response;
 use core\router\schema\parameters\path_parameter;
+use core\router\scope\scopeset;
+use core_course\route\scope\course\content;
 use dml_exception;
 use mod_moodleoverflow\local\dto\userpost_dto;
 use mod_moodleoverflow\local\service\user_service;
@@ -54,7 +56,7 @@ class user_controller {
         pathtypes: [new path_parameter(name: 'userid', type: param::INT)],
         responses: [new dto_response(userpost_dto::class, list: true)],
     )]
-    #[\core\router\scope\unscoped_resource]
+    #[scopeset(new content\read())]
     public function get_user_posts(ServerRequestInterface $request, ResponseInterface $response, int $userid): payload_response {
         global $PAGE, $USER, $CFG;
         require_login();

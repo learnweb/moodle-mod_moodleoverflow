@@ -27,6 +27,8 @@ use core\router\schema\parameters\query_parameter;
 use core\router\schema\request_body;
 use core\router\schema\response\content\payload_response_type;
 use core\router\schema\response\payload_response;
+use core\router\scope\scopeset;
+use core_course\route\scope\course\content;
 use mod_moodleoverflow\local\models\post_content;
 use mod_moodleoverflow\local\service\posting;
 use mod_moodleoverflow\route\controller_trait;
@@ -61,7 +63,7 @@ class posting_controller {
         queryparams: [new query_parameter(name: 'sesskey', type: param::ALPHANUM, required: true)],
         responses: [new value_response('redirecturl', param::URL)],
     )]
-    #[\core\router\scope\unscoped_resource]
+    #[scopeset(new content\delete())]
     public function delete_post(ServerRequestInterface $request, ResponseInterface $response, int $postid): payload_response {
         global $USER;
         self::require_login_and_sesskey($request);
@@ -100,7 +102,7 @@ class posting_controller {
         ),
         responses: [new value_response('url', param::URL)],
     )]
-    #[\core\router\scope\unscoped_resource]
+    #[scopeset(new content\write())]
     public function reply(ServerRequestInterface $request, ResponseInterface $response, int $postid): payload_response {
         global $USER;
         self::require_login_and_sesskey($request);

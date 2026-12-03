@@ -26,6 +26,8 @@ use core\router\schema\parameters\query_parameter;
 use core\router\schema\request_body;
 use core\router\schema\response\content\payload_response_type;
 use core\router\schema\response\payload_response;
+use core\router\scope\scopeset;
+use core_course\route\scope\course\content;
 use mod_moodleoverflow\local\dto\rating_dto;
 use mod_moodleoverflow\local\enum\rating_type;
 use mod_moodleoverflow\local\models\post;
@@ -77,7 +79,7 @@ class rating_controller {
         ),
         responses: [new dto_response(rating_dto::class)],
     )]
-    #[\core\router\scope\unscoped_resource]
+    #[scopeset(new content\write())]
     public function vote(ServerRequestInterface $request, ResponseInterface $response, int $postid): payload_response {
         global $USER;
         self::require_login_and_sesskey($request);
@@ -106,7 +108,7 @@ class rating_controller {
         queryparams: [new query_parameter(name: 'sesskey', type: param::ALPHANUM, required: true)],
         responses: [new dto_response(rating_dto::class)],
     )]
-    #[\core\router\scope\unscoped_resource]
+    #[scopeset(new content\write())]
     public function remove_vote(ServerRequestInterface $request, ResponseInterface $response, int $postid): payload_response {
         global $USER;
         self::require_login_and_sesskey($request);
@@ -137,7 +139,7 @@ class rating_controller {
         queryparams: [new query_parameter(name: 'sesskey', type: param::ALPHANUM, required: true)],
         responses: [new dto_response(rating_dto::class)],
     )]
-    #[\core\router\scope\unscoped_resource]
+    #[scopeset(new content\write())]
     public function change_mark(
         ServerRequestInterface $request,
         ResponseInterface $response,
