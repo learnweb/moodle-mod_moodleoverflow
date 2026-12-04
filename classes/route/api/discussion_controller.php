@@ -25,6 +25,8 @@ use core\router\schema\parameters\query_parameter;
 use core\router\schema\request_body;
 use core\router\schema\response\content\payload_response_type;
 use core\router\schema\response\payload_response;
+use core\router\scope\scopeset;
+use core_course\route\scope\course\content;
 use mod_moodleoverflow\local\service\discussion;
 use mod_moodleoverflow\route\controller_trait;
 use mod_moodleoverflow\route\schema\responses\value_response;
@@ -66,7 +68,7 @@ class discussion_controller {
         ),
         responses: [new value_response('url', param::URL)],
     )]
-    #[\core\router\scope\unscoped_resource]
+    #[scopeset(new content\write())]
     public function move(ServerRequestInterface $request, ResponseInterface $response, int $discussionid): payload_response {
         global $USER;
         self::require_login_and_sesskey($request);

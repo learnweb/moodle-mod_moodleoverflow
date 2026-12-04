@@ -21,6 +21,8 @@ use core\router\route;
 use core\router\schema\parameters\path_parameter;
 use core\router\schema\parameters\query_parameter;
 use core\router\schema\response\payload_response;
+use core\router\scope\scopeset;
+use core_course\route\scope\course\content;
 use mod_moodleoverflow\local\service\subscription;
 use mod_moodleoverflow\route\controller_trait;
 use mod_moodleoverflow\route\schema\responses\value_response;
@@ -55,7 +57,7 @@ class subscription_controller {
         queryparams: [new query_parameter(name: 'sesskey', type: param::ALPHANUM, required: true)],
         responses: [new value_response('subscribed', param::BOOL)],
     )]
-    #[\core\router\scope\unscoped_resource]
+    #[scopeset(new content\write())]
     public function change_moodleoverflow_subscription(
         ServerRequestInterface $request,
         ResponseInterface $response,
@@ -90,7 +92,7 @@ class subscription_controller {
         queryparams: [new query_parameter(name: 'sesskey', type: param::ALPHANUM, required: true)],
         responses: [new value_response('subscribed', param::BOOL)],
     )]
-    #[\core\router\scope\unscoped_resource]
+    #[scopeset(new content\write())]
     public function change_discussion_subscription(
         ServerRequestInterface $request,
         ResponseInterface $response,
