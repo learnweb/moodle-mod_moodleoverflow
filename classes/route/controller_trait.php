@@ -36,7 +36,8 @@ use Psr\Http\Message\ServerRequestInterface;
  */
 trait controller_trait {
     /**
-     * Requires a logged in user and a valid sesskey in the query.
+     * Requires a logged in user and a valid sesskey in the header X-Moodle-Sesskey. Moodle checks the header itself
+     * since MDL-90728; older versions do not, so the routes check it as well.
      *
      * @param ServerRequestInterface $request
      * @return void
@@ -44,7 +45,8 @@ trait controller_trait {
      */
     private static function require_login_and_sesskey(ServerRequestInterface $request): void {
         require_login();
-        if (!confirm_sesskey($request->getQueryParams()['sesskey'] ?? '')) {
+        $sesskey = $request->getHeaderLine('X-Moodle-Sesskey');
+        if ($sesskey === '' || !confirm_sesskey($sesskey)) {
             throw new access_denied_exception('invalidsesskey', 'error');
         }
     }

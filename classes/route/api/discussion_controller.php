@@ -21,7 +21,6 @@ use core\router\route;
 use core\router\schema\objects\scalar_type;
 use core\router\schema\objects\schema_object;
 use core\router\schema\parameters\path_parameter;
-use core\router\schema\parameters\query_parameter;
 use core\router\schema\request_body;
 use core\router\schema\response\content\payload_response_type;
 use core\router\schema\response\payload_response;
@@ -57,7 +56,6 @@ class discussion_controller {
         path: '/discussion/{discussionid}/move',
         method: ['POST'],
         pathtypes: [new path_parameter(name: 'discussionid', type: param::INT)],
-        queryparams: [new query_parameter(name: 'sesskey', type: param::ALPHANUM, required: true)],
         requestbody: new request_body(
             content: new payload_response_type(
                 schema: new schema_object(content: [
