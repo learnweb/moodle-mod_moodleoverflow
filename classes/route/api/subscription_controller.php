@@ -19,7 +19,6 @@ namespace mod_moodleoverflow\route\api;
 use core\param;
 use core\router\route;
 use core\router\schema\parameters\path_parameter;
-use core\router\schema\parameters\query_parameter;
 use core\router\schema\response\payload_response;
 use core\router\scope\scopeset;
 use core_course\route\scope\course\content;
@@ -54,7 +53,6 @@ class subscription_controller {
         path: '/moodleoverflow/{moodleoverflowid}/subscription',
         method: ['PUT', 'DELETE'],
         pathtypes: [new path_parameter(name: 'moodleoverflowid', type: param::INT)],
-        queryparams: [new query_parameter(name: 'sesskey', type: param::ALPHANUM, required: true)],
         responses: [new value_response('subscribed', param::BOOL)],
     )]
     #[scopeset(new content\write())]
@@ -89,7 +87,6 @@ class subscription_controller {
         path: '/discussion/{discussionid}/subscription',
         method: ['PUT', 'DELETE'],
         pathtypes: [new path_parameter(name: 'discussionid', type: param::INT)],
-        queryparams: [new query_parameter(name: 'sesskey', type: param::ALPHANUM, required: true)],
         responses: [new value_response('subscribed', param::BOOL)],
     )]
     #[scopeset(new content\write())]
