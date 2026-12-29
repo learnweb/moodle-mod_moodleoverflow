@@ -1,5 +1,26 @@
 CHANGELOG
 =========
+[v5.3-r3 (2026-12-29)](https://github.com/learnweb/moodle-mod_moodleoverflow/releases/tag/v5.3-r3)
+---------------------
+One last minor release in 2026! It is a small set of patches, but with an important fix for sites that run the latest
+Moodle versions:
+
+**Fixes:**
+
+- "Your session has most likely timed out": since MDL-90728 (for example in Moodle
+  4.5.17) the session key is required in the header of REST requests, but v5.3-r2 only sent it in the URL. It is now sent and
+  checked in the header only ([#331](https://github.com/learnweb/moodle-mod_moodleoverflow/issues/331))
+- The REST routes declare the scopes that Moodle 5.3 expects ([#328](https://github.com/learnweb/moodle-mod_moodleoverflow/pull/328), [#330](https://github.com/learnweb/moodle-mod_moodleoverflow/pull/330))
+
+**New features and improvements:**
+
+- Moodleoverflow now supports [Town Square](https://github.com/learnweb/moodle-block_townsquare) via the hook integration ([#329](https://github.com/learnweb/moodle-mod_moodleoverflow/pull/329))
+
+Thanks to everyone who reported and participated in issues, opened pull requests and helped shape and improve this plugin. We wish you all a
+happy new year!
+
+---
+
 [v5.3-r2 (2026-11-19)](https://github.com/learnweb/moodle-mod_moodleoverflow/releases/tag/v5.3-r2)
 ---------------------
 Building on the new backend of `v5.3-r1`, this follow-up release adds long-awaited features and a modernised look.
