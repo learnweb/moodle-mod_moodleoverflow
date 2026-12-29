@@ -26,9 +26,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version = 2026111901;
+$plugin->version = 2026122900;
 $plugin->requires = 2024100700.00; // Require Moodle 4.5.
 $plugin->supported = [405, 503];
 $plugin->component = 'mod_moodleoverflow';
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = 'v5.3-r2';
+$plugin->release = 'v5.3-r3';
