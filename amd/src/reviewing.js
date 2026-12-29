@@ -20,6 +20,7 @@
  * @copyright  2022 Justus Dieckmann WWU
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+import Notification from 'core/notification';
 import Prefetch from 'core/prefetch';
 import Templates from 'core/templates';
 import {get_string as getString} from 'core/str';
@@ -41,50 +42,62 @@ export function init() {
 
     const root = document.getElementById('moodleoverflow-posts');
     root.onclick = async(e) => {
-        const action = e.target.getAttribute('data-moodleoverflow-action');
-
+        const button = e.target;
+        const action = button.getAttribute('data-moodleoverflow-action');
         if (!action) {
             return;
         }
 
-        const post = e.target.closest('*[data-moodleoverflow-postid]');
-        const reviewRow = e.target.closest('.reviewrow');
-        const postID = post.getAttribute('data-moodleoverflow-postid');
-
+        const post = button.closest('*[data-moodleoverflow-postid]');
+        const postid = post.getAttribute('data-moodleoverflow-postid');
         if (action === 'approve') {
-            reviewRow.innerHTML = '.';
-            const {nexturl: nextPostURL} = await request('POST', `post/${postID}/approve`);
-
-            let message = await getString('post_was_approved', 'mod_moodleoverflow') + ' ';
-            if (nextPostURL) {
-                message += `<a href="${nextPostURL}">`
-                    + await getString('jump_to_next_post_needing_review', 'mod_moodleoverflow')
-                    + "</a>";
-            } else {
-                message += await getString('there_are_no_posts_needing_review', 'mod_moodleoverflow');
+            if (await submitReview(button, `post/${postid}/approve`, null, 'post_was_approved')) {
+                post.classList.remove('pendingreview');
             }
-            reviewRow.innerHTML = message;
-            post.classList.remove("pendingreview");
         } else if (action === 'reject') {
-            reviewRow.innerHTML = '.';
-            reviewRow.innerHTML = await Templates.render('mod_moodleoverflow/pages/discussion/reject_post_form', {});
+            await showTemplate(button, 'reject_post_form');
         } else if (action === 'reject-submit') {
-            const rejectMessage = post.querySelector('textarea.reject-reason').value.toString().trim();
-            reviewRow.innerHTML = '.';
-            const {nexturl: nextPostURL} = await request('POST', `post/${postID}/reject`, {reason: rejectMessage});
-
-            let message = await getString('post_was_rejected', 'mod_moodleoverflow') + ' ';
-            if (nextPostURL) {
-                message += `<a href="${nextPostURL}">`
-                    + await getString('jump_to_next_post_needing_review', 'mod_moodleoverflow')
-                    + "</a>";
-            } else {
-                message += await getString('there_are_no_posts_needing_review', 'mod_moodleoverflow');
-            }
-            reviewRow.innerHTML = message;
+            const reason = post.querySelector('textarea.reject-reason').value.trim();
+            await submitReview(button, `post/${postid}/reject`, {reason}, 'post_was_rejected');
         } else if (action === 'reject-cancel') {
-            reviewRow.innerHTML = '.';
-            reviewRow.innerHTML = await Templates.render('mod_moodleoverflow/pages/discussion/review_buttons', {});
+            await showTemplate(button, 'review_buttons');
         }
     };
 }
+
+/**
+ * Sends the review decision and shows the result.
+ *
+ * @param {HTMLButtonElement} button
+ * @param {string} path
+ * @param {object|null} body
+ * @param {string} messagekey
+ * @returns {Promise<boolean>} Whether the request succeeded
+ */
+const submitReview = async(button, path, body, messagekey) => {
+    const reviewRow = button.closest('.reviewrow');
+    button.disabled = true;
+    try {
+        const {nexturl} = await request('POST', path, body);
+        const next = nexturl
+            ? `<a href="${nexturl}">${await getString('jump_to_next_post_needing_review', 'mod_moodleoverflow')}</a>`
+            : await getString('there_are_no_posts_needing_review', 'mod_moodleoverflow');
+        reviewRow.innerHTML = `${await getString(messagekey, 'mod_moodleoverflow')} ${next}`;
+        return true;
+    } catch (error) {
+        button.disabled = false;
+        Notification.exception(error);
+        return false;
+    }
+};
+
+/**
+ * Replaces the content of the review row with a template.
+ *
+ * @param {HTMLElement} button
+ * @param {string} name The name of the template
+ */
+const showTemplate = async(button, name) => {
+    const reviewRow = button.closest('.reviewrow');
+    reviewRow.innerHTML = await Templates.render(`mod_moodleoverflow/pages/discussion/${name}`, {});
+};
